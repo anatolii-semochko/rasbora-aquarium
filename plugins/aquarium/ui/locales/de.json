@@ -289,5 +289,7 @@
   "Leak sensor": "Lecksensor",
   "Water change stopped - water on the floor": "Wasserwechsel gestoppt - Wasser auf dem Boden",
   "Water on the floor": "Wasser auf dem Boden",
-  "Water on the floor - check the joints, filters and hoses. Fresh water stopped": "Wasser auf dem Boden - Anschlüsse, Filter und Schläuche prüfen. Frischwasser gestoppt"
+  "Water on the floor - check the joints, filters and hoses. Fresh water stopped": "Wasser auf dem Boden - Anschlüsse, Filter und Schläuche prüfen. Frischwasser gestoppt",
+  "The bottle levels and the pumps are calibrated in the aquarium's Service -> Calibration.": "Flaschenfüllstände und Pumpen kalibrieren Sie im Service des Aquariums: Service -> Kalibrierung.",
+  "The aquarium's settings - equipment, targets, schedules, safety, dosing and calibration - are in the Service popup of its dashboard. Here: who gets this process's messages.": "Die Einstellungen des Aquariums (Ausstattung, Ziele, Zeitpläne, Sicherheit, Dosierung, Kalibrierung) stehen im Service-Fenster seines Dashboards. Hier: wer die Meldungen dieses Prozesses bekommt."
 }

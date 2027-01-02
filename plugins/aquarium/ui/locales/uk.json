@@ -289,5 +289,7 @@
   "Leak sensor": "Датчик протікання",
   "Water change stopped - water on the floor": "Підміну води зупинено - вода на підлозі",
   "Water on the floor": "Вода на підлозі",
-  "Water on the floor - check the joints, filters and hoses. Fresh water stopped": "Вода на підлозі - перевірте з'єднання, фільтри й шланги. Свіжу воду зупинено"
+  "Water on the floor - check the joints, filters and hoses. Fresh water stopped": "Вода на підлозі - перевірте з'єднання, фільтри й шланги. Свіжу воду зупинено",
+  "The bottle levels and the pumps are calibrated in the aquarium's Service -> Calibration.": "Рівні пляшок і помпи калібрують у сервісі акваріума: Сервіс -> Калібрування.",
+  "The aquarium's settings - equipment, targets, schedules, safety, dosing and calibration - are in the Service popup of its dashboard. Here: who gets this process's messages.": "Налаштування акваріума (обладнання, цілі, розклади, безпека, дозування, калібрування) - у вікні «Сервіс» на його дашборді. Тут - хто отримує повідомлення цього процесу."
 }

@@ -154,7 +154,7 @@ const MessagesPane = ({ elements, onValueChange, live, edits, services }) => {
   return (
     <div className="d-flex flex-column gap-3">
       <div className="form-text mt-0">
-        The level of each message; how a level sounds and who gets it - the system&apos;s Settings {'->'} {t('Message Levels and Message Groups.')}
+        {t("The level of each message. How a level sounds and who gets it - the system's Settings -> Message Levels and Message Groups.")}
       </div>
       <CCard className="shadow-sm">
         <CCardBody className="p-3">
@@ -183,7 +183,7 @@ const MessagesPane = ({ elements, onValueChange, live, edits, services }) => {
           <CCardBody className="p-3 d-flex flex-column gap-2">
             <GroupTitle>{t('Quiet hours')}</GroupTitle>
             <div className="form-text mt-0">
-              The modules&apos; buzzers: warnings silent, errors sound from the level (a higher one is more critical).
+              {t("The modules' buzzers: warnings silent, errors sound from the level (a higher one is more critical).")}
             </div>
             <CInputGroup size="sm" className="flex-wrap" style={{ maxWidth: '44rem' }}>
               <CInputGroupText>

@@ -346,7 +346,7 @@ const DosingPanel = ({ process }) => {
             .join(', ') })}
       </div>
       <div className="small text-body-secondary">
-        The calibrations of the bottle levels and the pumps - in the aquarium&apos;s Service {'->'} {t('Calibration.')}
+        {t("The bottle levels and the pumps are calibrated in the aquarium's Service -> Calibration.")}
       </div>
     </PanelFrame>
   )

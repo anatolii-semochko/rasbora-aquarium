@@ -83,7 +83,7 @@ export const LiveDashboard = ({ live, fixed, part = 'all', prefs, setPrefs, popu
     return fixed ? (
       <div className="text-body-secondary small">{t('This aquarium is not there.')}</div>
     ) : (
-      <CAlert color="info">No aquarium yet. Its demo is the &quot;Aquarium demo&quot; component (Service -&gt; Config -&gt; Dashboard).</CAlert>
+      <CAlert color="info">{t('No aquarium yet. Its demo is the "Aquarium demo" component (Service -> Config -> Dashboard).')}</CAlert>
     )
 
   const Series = live.remote ? React.Fragment : LiveSeriesProvider

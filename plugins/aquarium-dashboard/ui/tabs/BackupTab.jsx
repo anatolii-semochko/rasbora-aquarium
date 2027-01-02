@@ -268,7 +268,7 @@ const BackupTab = ({ live }) => {
               )}
               {plan.rolesMissing.length > 0 && (
                 <CAlert color="warning" className="mb-0 py-2">
-                  The backup&apos;s aquarium had devices this one hasn&apos;t ({plan.rolesMissing.join(', ')}{t(') - their settings are kept but unused.')}
+                  {t("The backup's aquarium had devices this one hasn't ({{devices}}) - their settings are kept but unused.", { devices: plan.rolesMissing.join(', ') })}
                 </CAlert>
               )}
             </div>
