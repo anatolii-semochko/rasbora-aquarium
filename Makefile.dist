@@ -17,14 +17,14 @@
 #   cp Makefile.dist Makefile
 
 COMPOSE_DEPLOY := docker compose -f docker-compose.yml -f docker-compose.edgex.yml -f docker-compose.deploy.yml
-DEPLOYED       := api orchestrator ui messaging-gateway device-service
+DEPLOYED       := api orchestrator ui messaging-gateway device-service interface-service
 
 ## Show this help
 help:
 	@awk '/^## /{desc=desc substr($$0,4)" "} /^[a-zA-Z_-]+:/{if(desc!=""){split($$0,a,":"); printf "  %-16s %s\n", a[1], desc}; desc=""}' Makefile.dist
 
 ## First run on a fresh Pi, or after `make down` - brings up EVERYTHING
-## (postgres/redis/rabbitmq/EdgeX + the 5 deployed images). Never
+## (postgres/redis/rabbitmq/EdgeX + the 6 deployed images). Never
 ## builds - pulls whatever CORE_DEPLOY_TAG/UI_DEPLOY_TAG currently point
 ## at in .env (see `make branch`) before starting.
 up: rename-stack check-ports pull
@@ -38,24 +38,24 @@ rename-stack:
 down:
 	$(COMPOSE_DEPLOY) down
 
-## Pull the 5 CI-built images at whatever tags .env currently has -
+## Pull the 6 CI-built images at whatever tags .env currently has -
 ## doesn't restart anything by itself, `make deploy` does both.
 pull:
 	$(COMPOSE_DEPLOY) pull $(DEPLOYED)
 
-## Roll out new code: pull + recreate the 5 CI-built services only.
+## Roll out new code: pull + recreate the 6 CI-built services only.
 ## Does NOT touch postgres/redis/rabbitmq/EdgeX - safe to run
 ## repeatedly without disturbing running data. This is the one you run
 ## after a GitHub Actions build finishes.
 deploy: rename-stack pull
 	$(COMPOSE_DEPLOY) up -d $(DEPLOYED)
 
-## Restart the 5 deployed services in place (no new pull) - useful
+## Restart the 6 deployed services in place (no new pull) - useful
 ## after an .env change that doesn't need a new image.
 restart:
 	$(COMPOSE_DEPLOY) restart $(DEPLOYED)
 
-## Follow logs for the 5 deployed services. Usage: make logs [SERVICE=api]
+## Follow logs for the 6 deployed services. Usage: make logs [SERVICE=api]
 logs:
 	$(COMPOSE_DEPLOY) logs -f $(SERVICE) $(if $(SERVICE),,$(DEPLOYED))
 

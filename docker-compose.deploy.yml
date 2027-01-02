@@ -52,3 +52,7 @@ services:
   device-service:
     build: !reset null
     image: ghcr.io/${GHCR_OWNER}/rasbora-device-service:${CORE_DEPLOY_TAG}
+
+  interface-service:
+    build: !reset null
+    image: ghcr.io/${GHCR_OWNER}/rasbora-interface-service:${CORE_DEPLOY_TAG}

@@ -189,6 +189,51 @@ services:
     networks:
       - rasbora-aquarium-network
 
+  # The interface-service (apps/interface-service): Rasbora as a device for
+  # someone else's SCADA / PLC - the modbus-server processes' export maps over
+  # Modbus TCP. Published on MODBUS_SERVER_BIND (127.0.0.1 - this machine only;
+  # the LAN's address for a SCADA on the network) : MODBUS_SERVER_HOST_PORT.
+  interface-service:
+    logging: *logging
+    build:
+      context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH:-}}
+      dockerfile: apps/interface-service/Dockerfile
+    container_name: rasbora-aquarium-interface-service
+    restart: unless-stopped
+    environment:
+      INTERFACE_API_URL: http://api:${API_PORT}
+      SERVICE_API_TOKEN: ${SERVICE_API_TOKEN}
+      INTERFACE_API_TIMEOUT_MS: ${INTERFACE_API_TIMEOUT_MS:-}
+      INTERFACE_CONFIG_REFRESH_MS: ${INTERFACE_CONFIG_REFRESH_MS:-}
+      INTERFACE_VALUES_REFRESH_MS: ${INTERFACE_VALUES_REFRESH_MS:-}
+      INTERFACE_REPORT_MS: ${INTERFACE_REPORT_MS:-}
+      MODBUS_SERVER_LISTEN: tcp://0.0.0.0:502
+      MODBUS_SERVER_MAX_CLIENTS: ${MODBUS_SERVER_MAX_CLIENTS:-}
+      MODBUS_SERVER_IDLE_MS: ${MODBUS_SERVER_IDLE_MS:-}
+      # the state for the Communication -> Interfaces page, inside the network only
+      INTERFACE_HTTP_LISTEN: :${INTERFACE_SERVICE_PORT:-8080}
+      INTERFACE_RECENT_WRITES: ${INTERFACE_RECENT_WRITES:-}
+      # Sparkplug B edge nodes (sparkplug-b processes): the MQTT broker; empty - none
+      SPARKPLUG_BROKER_URL: ${SPARKPLUG_BROKER_URL:-}
+      SPARKPLUG_CLIENT_ID: ${SPARKPLUG_CLIENT_ID:-}
+      SPARKPLUG_USERNAME: ${SPARKPLUG_USERNAME:-}
+      SPARKPLUG_PASSWORD: ${SPARKPLUG_PASSWORD:-}
+      # the OPC UA server (opcua-server processes): the port in the container, the host
+      # names it tells clients to use (the published host's), the namespace
+      OPCUA_LISTEN_PORT: 4840
+      OPCUA_ADVERTISE_HOSTS: ${OPCUA_ADVERTISE_HOSTS:-localhost,127.0.0.1}
+      OPCUA_NAMESPACE_URI: ${OPCUA_NAMESPACE_URI:-urn:rasbora}
+      # the CANopen nodes (canopen-device processes): the identity's vendor id (hex; empty - 0, none assigned)
+      CANOPEN_VENDOR_ID: ${CANOPEN_VENDOR_ID:-}
+    depends_on:
+      - api
+    ports:
+      - "${MODBUS_SERVER_BIND:-127.0.0.1}:${MODBUS_SERVER_HOST_PORT:-5020}:502"
+      - "${OPCUA_SERVER_BIND:-127.0.0.1}:${OPCUA_SERVER_HOST_PORT:-4840}:4840"
+    networks:
+      - rasbora-aquarium-network
+
+
   # Own Dockerfile + build context (extension points design, Rasbora
   # AGENTS_TO_DO.md 2026-07-28/29) - see apps/ui/Dockerfile's header comment
   # for why this one service can't reuse Rasbora's Dockerfile
