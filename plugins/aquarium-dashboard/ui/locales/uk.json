@@ -781,5 +781,11 @@
   "Yellow >": "Жовтий >",
   "Yesterday and today": "Вчора й сьогодні",
   "Zoom in (+)": "Збільшити (+)",
-  "Zoom out (-)": "Зменшити (-)"
+  "Zoom out (-)": "Зменшити (-)",
+  "No aquarium yet. Its demo is the \"Aquarium demo\" component (Service -> Config -> Dashboard).": "Акваріума ще немає. Подивитися приклад можна в компоненті «Aquarium demo» (Сервіс -> Конфігурація -> Панель).",
+  "The backup's aquarium had devices this one hasn't ({{devices}}) - their settings are kept but unused.": "У копії є пристрої, яких тут немає ({{devices}}). Їхні налаштування збережено, але вони не діють.",
+  "The level of each message. How a level sounds and who gets it - the system's Settings -> Message Levels and Message Groups.": "Рівень кожного повідомлення. Як звучить рівень і хто його отримує - у налаштуваннях системи: Рівні повідомлень і Групи повідомлень.",
+  "The modules' buzzers: warnings silent, errors sound from the level (a higher one is more critical).": "Зумери модулів: попередження мовчать, помилки звучать від вибраного рівня (вищий - критичніший).",
+  "The light's program is scaled to it (Main Light shows when its template can't reach it).": "Програма світла підлаштовується під це значення. Якщо шаблон його не досягає, це видно в «Головному світлі».",
+  "The scale: {{min}} - {{max}} {{unit}}, the cylinder's working pressures (Service -> Profile -> CO2).": "Шкала: {{min}} - {{max}} {{unit}}, робочий тиск балона (Сервіс -> Профіль -> CO2)."
 }

@@ -392,7 +392,7 @@ const LightTargetRow = ({ edits }) => (
       />
       <CInputGroupText>{tr('Wh a day')}</CInputGroupText>
     </CInputGroup>
-    <div className="form-text mt-0">The light&apos;s program is scaled to it (Main Light shows when its template can&apos;t reach it).</div>
+    <div className="form-text mt-0">{tr("The light's program is scaled to it (Main Light shows when its template can't reach it).")}</div>
   </SupplyRow>
 )
 

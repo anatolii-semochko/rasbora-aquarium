@@ -19,8 +19,7 @@ export const makeModuleSignalingSection = ({ hasLeds = true } = {}) => {
     return (
       <>
         <div className="small text-body-secondary mb-3">
-          The aquarium&apos;s settings - its equipment, targets, schedules, safety, dosing and calibration - are in the aquarium
-          dashboard&apos;s Service popup. Here: who gets this process&apos;s messages{hasLeds ? t('and its node\'s signal LEDs') : ''}.
+          {t("The aquarium's settings - equipment, targets, schedules, safety, dosing and calibration - are in the Service popup of its dashboard. Here: who gets this process's messages.")}
         </div>
         <SignalingField
           groups={groups}

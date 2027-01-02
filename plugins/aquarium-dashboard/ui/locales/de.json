@@ -781,5 +781,11 @@
   "Yellow >": "Gelb >",
   "Yesterday and today": "Gestern und heute",
   "Zoom in (+)": "Vergrößern (+)",
-  "Zoom out (-)": "Verkleinern (-)"
+  "Zoom out (-)": "Verkleinern (-)",
+  "No aquarium yet. Its demo is the \"Aquarium demo\" component (Service -> Config -> Dashboard).": "Noch kein Aquarium. Ein Beispiel zeigt die Komponente „Aquarium demo“ (Service -> Konfiguration -> Dashboard).",
+  "The backup's aquarium had devices this one hasn't ({{devices}}) - their settings are kept but unused.": "Das Aquarium der Sicherung hatte Geräte, die hier fehlen ({{devices}}). Ihre Einstellungen bleiben erhalten, wirken aber nicht.",
+  "The level of each message. How a level sounds and who gets it - the system's Settings -> Message Levels and Message Groups.": "Die Stufe jeder Meldung. Wie eine Stufe klingt und wer sie bekommt, steht in den Einstellungen des Systems: Meldungsstufen und Meldungsgruppen.",
+  "The modules' buzzers: warnings silent, errors sound from the level (a higher one is more critical).": "Die Summer der Module: Warnungen bleiben stumm, Fehler tönen ab der gewählten Stufe (höher ist kritischer).",
+  "The light's program is scaled to it (Main Light shows when its template can't reach it).": "Das Lichtprogramm wird darauf skaliert. Erreicht die Vorlage den Wert nicht, zeigt es das Hauptlicht an.",
+  "The scale: {{min}} - {{max}} {{unit}}, the cylinder's working pressures (Service -> Profile -> CO2).": "Die Skala: {{min}} - {{max}} {{unit}}, die Arbeitsdrücke der Flasche (Service -> Profil -> CO2)."
 }

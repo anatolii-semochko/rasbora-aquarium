@@ -196,7 +196,7 @@ export const CylinderRow = ({ v, onChange }) => {
         <CInputGroupText>{v.unit} {t('- almost empty')}</CInputGroupText>
       </CInputGroup>
       <div className="form-text mt-0">
-        {t('The scale:')} {limits.min} - {limits.max} {v.unit}, the cylinder&apos;s working pressures (Service {'->'} {t('Profile')} {'->'} {t('CO2).')}
+        {t("The scale: {{min}} - {{max}} {{unit}}, the cylinder's working pressures (Service -> Profile -> CO2).", { min: limits.min, max: limits.max, unit: v.unit })}
       </div>
     </SupplyRow>
   )
